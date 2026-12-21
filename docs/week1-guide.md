@@ -74,8 +74,8 @@ splits them out next week.
    and of the *Standard DDSv5 Family*. If either is lower, click it and
    request an increase to 8. Approval is usually automatic and takes minutes.
 
-> **Why Australia East?** It's the closest region to Melbourne, and it keeps
-> Australian market data in Australia. That's a small but nice detail to mention in an interview.
+> **Why Australia East?** It keeps Australian market data in Australia. That's a small
+> but nice detail to mention in an interview.
 
 ## 2. Cost guardrails (day 1, before you create anything else)
 
