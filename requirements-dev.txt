@@ -1,0 +1,3 @@
+# Local development only. Databricks runtimes already include these.
+requests>=2.31
+pytest>=8.0
