@@ -117,12 +117,27 @@ Then on the **storage account** → Access control (IAM) → Add role assignment
 pick `ac-aemo-lakehouse`.
 
 **3c. Databricks workspace.**
-Portal → Create → *Azure Databricks*:
+Portal → Create → *Azure Databricks*. The **Basics** tab:
 - Resource group `rg-aemo-lakehouse`, workspace name `dbw-aemo-lakehouse`, region Australia East
-- **Pricing tier: Trial (Premium – 14-Days Free DBUs)**
+- **Workspace type: Hybrid.** The portal selects *Serverless* by default, so change it.
+  Hybrid is the classic workspace this guide uses, with clusters you configure
+  yourself (step 5). It's also the workspace that the 14-day Trial tier is documented for.
+- **Pricing tier: Trial (Premium – 14-Days Free DBUs).** The dropdown starts on
+  *Premium*, so open it and pick *Trial*. If you don't see Trial, see the note below.
 - **Networking tab:** set *Deploy with Secure Cluster Connectivity (No Public IP)* to **No**
   (this is the NAT gateway guardrail). Leave VNet injection off.
 - Review + Create. It takes about 5 minutes. If it fails, delete the failed workspace and try again.
+
+> **Serverless or Hybrid?** A *Serverless* workspace (in preview at the time of writing)
+> has no clusters to configure and no NAT gateway, and it comes with Databricks-managed storage.
+> It's simpler, and every notebook in this repo also runs on serverless compute. We use
+> Hybrid for three reasons. The free Trial DBUs are documented for it. Configuring a cluster
+> is on the Data Engineer Associate exam. And "I sized and configured the cluster myself"
+> is a stronger interview answer.
+>
+> **No Trial option?** Pick *Premium* instead, and keep the cluster guardrails in step 5
+> strictly. You'll pay for DBUs from day one, roughly a few dollars per 2-hour session,
+> which comes out of the US$200 credit.
 
 Launch the workspace. New Azure workspaces come with **Unity Catalog
 already enabled**. In the left sidebar, click **Catalog** and you'll see a
