@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 01 Download AEMO dispatch files into the landing volume
 # MAGIC
@@ -22,7 +26,7 @@ from aemo_lakehouse import nemweb
 
 # Widgets are notebook parameters. Jobs can override them later.
 dbutils.widgets.text("landing_dir", "/Volumes/aemo/landing/nemweb/dispatchis")
-dbutils.widgets.text("max_files", "50")  # keep the first run small
+dbutils.widgets.text("max_files", "0")  # keep the first run small
 
 landing_dir = dbutils.widgets.get("landing_dir")
 max_files = int(dbutils.widgets.get("max_files")) or None  # 0 means no limit
